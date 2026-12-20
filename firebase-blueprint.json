@@ -1,0 +1,492 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered rider, family member, hospital staff, or admin profile in RideRescue.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "role": {
+          "type": "string",
+          "enum": ["rider", "family", "hospital", "admin"]
+        },
+        "bloodGroup": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "medicalNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "vehicle": {
+          "type": "object"
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "fcmTokenStatus": {
+          "type": "string",
+          "enum": ["unconfigured", "permission_pending", "ready"]
+        },
+        "isDemoRecord": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "fcmTokenStatus", "isDemoRecord", "createdAt", "updatedAt"]
+    },
+    "EmergencyContact": {
+      "title": "EmergencyContact",
+      "description": "Emergency family contact belonging to a rider profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "relationship": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "notifySms": {
+          "type": "boolean"
+        },
+        "notifyPush": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "relationship", "phone", "notifySms", "notifyPush", "priority", "createdAt", "updatedAt"]
+    },
+    "Hospital": {
+      "title": "Hospital",
+      "description": "Participating hospital or emergency trauma center registered in RideRescue.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 250
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "emergencyDeskPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "traumaLevel": {
+          "type": "string",
+          "enum": ["Level 1", "Level 2", "Level 3", "Emergency Clinic"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending_verification", "suspended"]
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "isDemoRecord": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "code", "address", "phone", "emergencyDeskPhone", "lat", "lng", "traumaLevel", "status", "isDemoRecord", "createdBy", "createdAt", "updatedAt"]
+    },
+    "HospitalStaff": {
+      "title": "HospitalStaff",
+      "description": "Verified hospital staff membership linking a Firebase Auth UID to a participating hospital.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "staffName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "revoked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "hospitalId", "hospitalName", "staffName", "email", "department", "status", "createdAt", "updatedAt"]
+    },
+    "Incident": {
+      "title": "Incident",
+      "description": "Two-wheeler emergency SOS or sensor-triggered incident record.",
+      "type": "object",
+      "properties": {
+        "riderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "riderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "riderBloodGroup": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "vehicleSummary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "triggerSource": {
+          "type": "string",
+          "enum": ["manual_sos", "esp32_fall_sensor", "demo_simulation"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "moderate"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "hospital_acknowledged", "response_confirmed", "resolved", "false_alarm"]
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "locationAccuracyMeters": {
+          "type": "number"
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "sensorSnapshot": {
+          "type": "object"
+        },
+        "acknowledgedByHospitalId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "acknowledgedByHospitalName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "isDemoRecord": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["riderId", "riderName", "triggerSource", "severity", "status", "lat", "lng", "locationAccuracyMeters", "isDemoRecord", "createdAt", "updatedAt"]
+    },
+    "HospitalAlert": {
+      "title": "HospitalAlert",
+      "description": "Emergency alert dispatched to a participating hospital for an active incident.",
+      "type": "object",
+      "properties": {
+        "incidentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "riderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "riderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "riderBloodGroup": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "vehicleSummary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "triggerSource": {
+          "type": "string",
+          "enum": ["manual_sos", "esp32_fall_sensor", "demo_simulation"]
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["received", "acknowledged", "response_confirmed", "resolved", "declined"]
+        },
+        "responderNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "acknowledgedByUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "isDemoRecord": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["incidentId", "hospitalId", "hospitalName", "riderId", "riderName", "triggerSource", "lat", "lng", "distanceKm", "status", "isDemoRecord", "createdAt", "updatedAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "Notification log entry for family alerts, hospital dispatches, and rider confirmations.",
+      "type": "object",
+      "properties": {
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientType": {
+          "type": "string",
+          "enum": ["family", "hospital", "rider", "admin"]
+        },
+        "recipientLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "incidentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["in_app", "fcm_push_prepared", "sms_gateway_pending"]
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["delivered_in_app", "queued_fcm_pending", "failed", "acknowledged"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "isDemoRecord": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientUid", "recipientType", "recipientLabel", "incidentId", "channel", "deliveryStatus", "title", "body", "isDemoRecord", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile documents isolated to owner and admins."
+    },
+    "/users/{userId}/emergencyContacts/{contactId}": {
+      "schema": { "$ref": "#/entities/EmergencyContact" },
+      "description": "Emergency family contacts scoped to a specific user."
+    },
+    "/hospitals/{hospitalId}": {
+      "schema": { "$ref": "#/entities/Hospital" },
+      "description": "Participating emergency hospitals."
+    },
+    "/hospitalStaff/{staffUid}": {
+      "schema": { "$ref": "#/entities/HospitalStaff" },
+      "description": "Verified hospital staff membership records."
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/Incident" },
+      "description": "Emergency SOS and fall-detection incidents."
+    },
+    "/hospitalAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/HospitalAlert" },
+      "description": "Hospital-targeted emergency alerts linked to incidents."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationRecord" },
+      "description": "Audit log of emergency notifications."
+    }
+  }
+}

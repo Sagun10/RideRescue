@@ -1,0 +1,6 @@
+{
+  "name": "RideRescue",
+  "description": "RideRescue – Smart Two-Wheeler Fall Detection and Automatic Family & Nearby Hospital Emergency Alert System",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
